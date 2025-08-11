@@ -1,0 +1,19 @@
+package com.smallyang.r2dbc.repositories;
+
+import com.smallyang.r2dbc.entity.TBookAuthor;
+import org.springframework.data.r2dbc.repository.Query;
+import org.springframework.data.r2dbc.repository.R2dbcRepository;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+import reactor.core.publisher.Mono;
+
+@Repository
+public interface BookAuthorRepostory extends R2dbcRepository<TBookAuthor, Long> {
+    // 1-1關聯關系； 查出這本圖書以及它的作者
+    @Query("select b.*,t.name as name from t_book b" +
+            " LEFT JOIN t_author t on b.author_id = t.id " +
+            " WHERE b.id = :bookId")
+    Mono<TBookAuthor> hahaBook(@Param("bookId") Long bookId);
+
+
+}
