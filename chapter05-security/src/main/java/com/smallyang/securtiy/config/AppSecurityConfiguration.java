@@ -29,7 +29,7 @@ public class AppSecurityConfiguration {
     ReactiveUserDetailsService appReactiveUserDetailsService;
 
     @Bean
-    SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity http) {
+    SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity http) {// 預設已經有在ServerHttpSecurityConfiguration配置好，這邊給他傳進來
         //1、定義哪些請求需要認證，哪些不需要
         http.authorizeExchange(authorize -> {
             //1.1、允許所有人都訪問靜態資源；
@@ -46,7 +46,7 @@ public class AppSecurityConfiguration {
 //            formLoginSpec.loginPage("/haha");
         });
 
-        //3、安全控制:
+        //3、安全控制: 不禁用的話每一個post表單會加一個令牌
         http.csrf(csrfSpec -> {
             csrfSpec.disable();
         });

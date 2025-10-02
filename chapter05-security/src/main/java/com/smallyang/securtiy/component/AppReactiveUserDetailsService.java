@@ -32,15 +32,17 @@ public class AppReactiveUserDetailsService implements ReactiveUserDetailsService
 
 //        PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
         //從數據庫查詢用戶、角色、權限所有數據的邏輯
-        Mono<UserDetails> userDetailsMono = databaseClient.sql("select u.*,r.id rid,r.name,r.value,pm.id pid,pm.value pvalue,pm.description " +
-                        "from t_user u " +
-                        "left join t_user_role ur on ur.user_id=u.id " +
-                        "left join t_roles r on r.id = ur.role_id " +
-                        "left join t_role_perm rp on rp.role_id=r.id " +
-                        "left join t_perm pm on rp.perm_id=pm.id " +
-                        "where u.username = ? limit 1")
+        Mono<UserDetails> userDetailsMono = databaseClient.sql(
+                    "select u.*,r.id rid,r.name,r.value,pm.id pid,pm.value pvalue,pm.description " +
+                    "from t_user u " +
+                    "left join t_user_role ur on ur.user_id=u.id " +
+                    "left join t_roles r on r.id = ur.role_id " +
+                    "left join t_role_perm rp on rp.role_id=r.id " +
+                    "left join t_perm pm on rp.perm_id=pm.id " +
+                    "where u.username = ? limit 1")
                 .bind(0, username)
                 .fetch()
+                // 或bufferUntilChanged 作者因為時間不構沒辦法好好封裝，所以只撈limit 1 數據
                 .one()// all()
                 .map(map -> {
                     UserDetails details = User.builder()

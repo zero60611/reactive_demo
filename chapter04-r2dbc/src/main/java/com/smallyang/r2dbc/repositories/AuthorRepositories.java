@@ -29,6 +29,7 @@ public interface AuthorRepositories extends R2dbcRepository<TAuthor,Long> {
     //僅限單表覆雜條件查詢
     Flux<TAuthor> findAllByIdInAndNameLike(Collection<Long> id, String name);
 
+    // 會R2DBC了，就可以整呵postgresql、redis、elasticSearch，如果是ES那些檢索，自己寫DSL
     //多表覆雜查詢
     @Query("select * from t_author") //自定義query注解，指定sql語句
     Flux<TAuthor> findHaha();

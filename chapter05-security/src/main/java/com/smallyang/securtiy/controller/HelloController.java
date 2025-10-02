@@ -28,9 +28,9 @@ public class HelloController {
 
     // 角色 haha： ROLE_haha：角色
     // 沒有ROLE 前綴是權限
-
     //覆雜的SpEL表達式
     @PreAuthorize("hasRole('delete')")
+//    @PreAuthorize("hasAuthority('haha')")
     @GetMapping("/world")
     public Mono<String> world(){
         return Mono.just("world!!!");

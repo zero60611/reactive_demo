@@ -29,12 +29,17 @@ import java.time.Duration;
  * @version 1.0
  * @date 2025/6/23 下午 02:35
  */
-@ResponseBody
+@ResponseBody// RestController或ResponseBody直接寫JSON數據的，如果是重定向或view，就不能序列化
 @Controller
 public class HelloController {
+    
+    @GetMapping("/smallyang")
+    public String hehe(@RequestParam(value = "key",required = false,defaultValue = "哈哈") String key) {
+        return "smallyang : " + key;
+    }
 
 
-    //WebFlux： 向下兼容原來SpringMVC的大多數注解和API；
+    // WebFlux： 向下兼容原來SpringMVC的大多數注解和API；
     @GetMapping("/hello")
     public String hello(@RequestParam(value = "key",required = false,defaultValue = "哈哈") String key,
                         ServerWebExchange exchange,
@@ -98,6 +103,7 @@ public class HelloController {
         return Flux.range(1,10)
                 .map(i-> {
 
+                    // 慢慢地產生答案 然後在收到
                     //構建一個SSE對象
                     return    ServerSentEvent.builder("ha-" + i)
                             .id(i + "")

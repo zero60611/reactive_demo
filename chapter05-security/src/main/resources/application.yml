@@ -7,7 +7,7 @@ spring:
 
   main:
     allow-circular-references: true
-#  security:
+#  security:  一般不會寫死在這指定 ， 都是去資料庫撈使用者資料
 #    user:
 #      name: admin
 #      password: 123456

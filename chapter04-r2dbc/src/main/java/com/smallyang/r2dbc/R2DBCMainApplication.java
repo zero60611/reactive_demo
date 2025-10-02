@@ -11,6 +11,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * 1、R2dbcAutoConfiguration:   主要配置連接工廠、連接池
  *
  * 2、R2dbcDataAutoConfiguration： 主要給用戶提供了 R2dbcEntityTemplate 可以進行CRUD操作
+ *      xxxxTemplate：就是針對xxx進行操作的模板
  *      R2dbcEntityTemplate: 操作數據庫的響應式客戶端；提供CruD api ; RedisTemplate XxxTemplate
  *      數據類型映射關系、轉換器、自定義R2dbcCustomConversions 轉換器組件
  *      數據類型轉換：int，Integer；  varchar，String；  datetime，Instant

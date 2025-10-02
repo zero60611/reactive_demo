@@ -19,6 +19,7 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -84,7 +85,7 @@ public class R2DBCTest {
         // [9,10]
         // bufferUntilChanged：
         // 如果下一個判定值比起上一個發生了變化就開一個新buffer保存，如果沒有變化就保存到原buffer中
-
+        // group = sort + buffer 變相意義，但group by允許亂序,buffer只能順序
 //        Flux.just(1,2,3,4,8,5,6,7,8,9,10)
 //                .bufferUntilChanged(integer -> integer%4==0 )
 //                .subscribe(list-> System.out.println("list = " + list));
@@ -116,7 +117,9 @@ public class R2DBCTest {
 
                     tAuthor.setBooks(tBooks);
                     return tAuthor;
-                });//Long 數字緩存 -127 - 127；// 對象比較需要自己寫好equals方法
+                });//Long 數字緩存 -127 ~ 127；
+
+                // 如果是對象比較，需要自己寫好equals方法，才能分組分類
 
 
 
@@ -228,7 +231,7 @@ public class R2DBCTest {
         //方法起名
 //        authorRepositories.findAllByIdInAndNameLike(
 //                Arrays.asList(1L,2L),
-//                "張%"
+//                "small%"
 //        ).subscribe(tAuthor -> System.out.println("tAuthor = " + tAuthor));
 
 
@@ -249,16 +252,18 @@ public class R2DBCTest {
 //                .bind(0,2L)
                 .fetch() //抓取數據
                 .all()//返回所有
+//                .log()
+                .take(1)
+//                .log()
                 .map(map -> {  //map == bean  屬性=值
                     System.out.println("map = " + map);
                     String id = map.get("id").toString();
                     String name = map.get("name").toString();
                     return new TAuthor(Long.parseLong(id), name, null);
                 })
+                .log()
                 .subscribe(tAuthor -> System.out.println("tAuthor = " + tAuthor));
         System.in.read();
-
-
     }
 
 
@@ -271,7 +276,7 @@ public class R2DBCTest {
         Criteria criteria = Criteria
                 .empty()
                 .and("id").is(1L)
-                .and("name").is("張三");
+                .and("name").is("smallyang");
 
         //2、封裝為 Query 對象
         Query query = Query.query(criteria);
@@ -297,7 +302,8 @@ public class R2DBCTest {
         // r2dbc:mysql://localhost:3306/test
 
         //0、MySQL配置
-        MySqlConnectionConfiguration configuration = MySqlConnectionConfiguration.builder()
+        MySqlConnectionConfiguration configuration =
+                MySqlConnectionConfiguration.builder()
                 .host("localhost")
                 .port(3306)
                 .username("root")
@@ -312,21 +318,33 @@ public class R2DBCTest {
         //2、獲取到連接，發送sql
 
         // JDBC： Statement： 封裝sql的
+        // mysql的一次連接，等同於一次會話
         //3、數據發布者
         Mono.from(connectionFactory.create())
                 .flatMapMany(connection ->
                         connection
                                 .createStatement("select * from t_author where id=?id and name=?name")
                                 .bind("id", 1L) //具名參數
-                                .bind("name", "張三")
+                                .bind("name", "smallyang")
                                 .execute()
-                ).flatMap(result -> {
-                    return result.map(readable -> {
+                )
+//                .map(result -> { // map返回的是一個發布者，為了要解包一層
+//                    result.map(readable -> {// readable:獲得可讀取的東西
+//                        Long id = readable.get("id", Long.class);
+//                        String name = readable.get("name", String.class);
+//                        return new TAuthor(id, name, null);
+//                    });
+//                })
+                .flatMap(result -> {
+                    // map 對 result進行映射
+                    Flux<TAuthor> map = result.map(readable -> {// readable:獲得可讀取的東西
                         Long id = readable.get("id", Long.class);
                         String name = readable.get("name", String.class);
                         return new TAuthor(id, name, null);
                     });
+                    return map;
                 })
+//                .take(5)//背壓模式
                 .subscribe(tAuthor -> System.out.println("tAuthor = " + tAuthor))
         ;
 

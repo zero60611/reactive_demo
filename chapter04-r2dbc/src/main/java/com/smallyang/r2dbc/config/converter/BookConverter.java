@@ -1,7 +1,12 @@
 package com.smallyang.r2dbc.config.converter;
 
+import com.smallyang.r2dbc.entity.TAuthor;
+import com.smallyang.r2dbc.entity.TBookAuthor;
 import io.r2dbc.spi.Row;
+import org.springframework.core.convert.converter.Converter;
 import org.springframework.data.convert.ReadingConverter;
+
+import java.time.Instant;
 
 /**
  * 程式資訊摘要: AFAP<P>
@@ -37,6 +42,7 @@ public class BookConverter implements Converter<Row, TBookAuthor> {
 
 
         //讓 converter兼容更多的表結構處理
+        // 有多個表舅用多個方式處理
         if (source.getMetadata().contains("name")) {
             TAuthor tAuthor = new TAuthor();
             tAuthor.setId(author_id);

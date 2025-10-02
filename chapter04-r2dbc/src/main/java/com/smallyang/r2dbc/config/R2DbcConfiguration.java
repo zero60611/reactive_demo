@@ -25,6 +25,7 @@ import org.springframework.data.r2dbc.repository.config.EnableR2dbcRepositories;
 public class R2DbcConfiguration {
 
 
+    // R2dbcDataAutoConfiguration裡面的R2dbcCustomConversions，R2dbcCustomConversions這邊給他添加進去BookConverter
     @Bean //替換容器中原來的
     @ConditionalOnMissingBean
     public R2dbcCustomConversions conversions(){

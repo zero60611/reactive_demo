@@ -26,6 +26,6 @@ public class PasswordTest {
 
         PasswordEncoder encoder = PasswordEncoderFactories.createDelegatingPasswordEncoder();
         String encode = passwordEncoder.encode("123456");
-        System.out.println(encode);
+        System.out.println("------"+encode);
     }
 }

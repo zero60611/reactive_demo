@@ -1,3 +1,17 @@
+package com.smallyang.webflux;
+
+import org.springframework.core.io.buffer.DataBuffer;
+import org.springframework.core.io.buffer.DataBufferFactory;
+import org.springframework.http.server.reactive.HttpHandler;
+import org.springframework.http.server.reactive.ReactorHttpHandlerAdapter;
+import org.springframework.http.server.reactive.ServerHttpRequest;
+import org.springframework.http.server.reactive.ServerHttpResponse;
+import reactor.core.publisher.Mono;
+import reactor.netty.http.server.HttpServer;
+
+import java.io.IOException;
+import java.net.URI;
+
 /**
  * 程式資訊摘要: AFAP<P>
  * 程式內容說明: <P>
@@ -9,7 +23,8 @@
  */
 public class FluxMainApplication {
 
-    public static void main(String[] args) throws IOException {
+    // 用最原生的API來建立web服務器，包括接收請求及處理響應數據
+    public static void aaa(String[] args) throws IOException {
         //快速自己編寫一個能處理請求的服務器
 
         //1、創建一個能處理Http請求的處理器。 參數：請求、響應； 返回值：Mono<Void>：代表處理完成的信號

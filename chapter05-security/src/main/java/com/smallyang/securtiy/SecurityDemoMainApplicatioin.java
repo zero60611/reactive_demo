@@ -15,7 +15,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * Spring Security 默認行為： 所有請求都需要登錄才能訪問
- * 1、SecurityAutoConfiguration：  以前
+ * 1、SecurityAutoConfiguration：  以前的作法
  *          導入 SecurityFilterChain 組件： 默認所有請求都需要登錄才可以訪問、默認登錄頁
  *
  * 2、SecurityFilterAutoConfiguration：
